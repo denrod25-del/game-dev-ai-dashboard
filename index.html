@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina GameDev Scripting Hub 2026 - Benchmarks & Directory</title>
+  <meta name="description" content="An interactive comparison dashboard analyzing Blender 3D, Unreal Engine, and Unity on scripting logic challenges, alongside a comprehensive directory of the top 2026 AI tools for game development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="main-header" class="main-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <h1>LUMINA <span>GAMEDEV SCRIPTING HUB</span></h1>
+        <span class="badge-year">2026 Edition</span>
+      </div>
+      <nav class="tab-navigation">
+        <button id="tab-btn-benchmarks" class="tab-btn active" onclick="switchTab('benchmarks')">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          Engine Scripting Benchmarks
+        </button>
+        <button id="tab-btn-directory" class="tab-btn" onclick="switchTab('directory')">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          GameDev AI Directory
+        </button>
+      </nav>
+      <div class="header-stats">
+        <div class="stat-indicator">
+          <span class="pulse-dot"></span>
+          <span>Simulator Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Viewports -->
+  <main class="main-content">
+    
+    <!-- SECTION 1: BENCHMARKS TAB -->
+    <section id="section-benchmarks" class="dashboard-section active">
+      <!-- Quick Info Bar -->
+      <div class="summary-cards-grid">
+        <div class="summary-card" id="card-best-model">
+          <div class="card-glow green"></div>
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Fastest Iteration Engine</h3>
+            <p class="card-value highlight-green">Unity (C#)</p>
+            <span class="card-desc">Lowest compiler overhead & easiest debugging lifecycle</span>
+          </div>
+        </div>
+        <div class="summary-card" id="card-total-iterations">
+          <div class="card-glow teal"></div>
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Avg. Debug Iterations</h3>
+            <p class="card-value highlight-teal">3.6 Iterations</p>
+            <span class="card-desc">Average passes to compile and run bug-free script</span>
+          </div>
+        </div>
+        <div class="summary-card" id="card-avg-fps">
+          <div class="card-glow green"></div>
+          <div class="card-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="card-content">
+            <h3>Average Tick Latency</h3>
+            <p class="card-value highlight-green">0.58 ms</p>
+            <span class="card-desc">Across all game-logic challenges</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Benchmarks Dashboard Grid -->
+      <div class="benchmarks-container">
+        <!-- Challenge Sidebar Selection -->
+        <aside class="challenge-sidebar">
+          <h2>Select Game Logic Challenge</h2>
+          <p class="sidebar-info">Compare the behavior, scripting overhead, and runtime efficiency of engine scripts.</p>
+          <div class="challenge-list">
+            <button id="btn-challenge-physics" class="challenge-opt active" onclick="selectChallenge('physics')">
+              <span class="opt-num">01</span>
+              <div class="opt-details">
+                <h4>Character Physics</h4>
+                <p>Acceleration, friction, gravity, & collision response</p>
+              </div>
+            </button>
+            <button id="btn-challenge-dungeon" class="challenge-opt" onclick="selectChallenge('dungeon')">
+              <span class="opt-num">02</span>
+              <div class="opt-details">
+                <h4>Procedural Dungeon Gen</h4>
+                <p>Binary Space Partitioning grid & path connectivity</p>
+              </div>
+            </button>
+            <button id="btn-challenge-pathfinding" class="challenge-opt" onclick="selectChallenge('pathfinding')">
+              <span class="opt-num">03</span>
+              <div class="opt-details">
+                <h4>Enemy Pathfinding</h4>
+                <p>A* path search with dynamic obstacle avoidance</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="challenge-meta-box">
+            <h3 id="challenge-meta-title">Character Physics</h3>
+            <p id="challenge-meta-desc">Writing robust physics logic requires handling edge-cases like delta-time scaling, fast-moving object tunneling, corner catching, and realistic sliding friction.</p>
+            <div class="specs-pill-container">
+              <span class="spec-pill">60 FPS target</span>
+              <span class="spec-pill">RigidBody AABB</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Simulation & Metric viewports -->
+        <div class="simulation-workspace">
+          <!-- Canvas Split Views -->
+          <div class="sim-header">
+            <h3>Live Code Simulation Viewport</h3>
+            <div class="sim-controls">
+              <button id="btn-sim-reset" class="control-btn" onclick="resetSimulations()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                Restart Simulations
+              </button>
+              <div class="speed-toggle">
+                <span>Speed:</span>
+                <button id="btn-speed-1" class="speed-btn active" onclick="setSimSpeed(1)">1x</button>
+                <button id="btn-speed-2" class="speed-btn" onclick="setSimSpeed(2)">2x</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Canvases -->
+          <div class="simulations-grid">
+            <!-- Model 1: Blender 3D -->
+            <div class="sim-panel card-blender">
+              <div class="panel-header">
+                <span class="model-badge blender">Blender 3D (Python)</span>
+                <span class="sim-status running">Running (60 FPS)</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="canvas-blender" width="300" height="240"></canvas>
+                <div class="canvas-overlay" id="overlay-blender"></div>
+              </div>
+              <div class="simulation-logs">
+                <div class="logs-header">Runtime Diagnostics</div>
+                <div id="logs-blender" class="logs-content">
+                  <span class="log-line info">[0.0s] Initializing Blender Python context (bpy)...</span>
+                  <span class="log-line success">[0.1s] Script console initialized (Python 3.11)</span>
+                </div>
+              </div>
+            </div>
+ 
+            <!-- Model 2: Unreal Engine -->
+            <div class="sim-panel card-unreal">
+              <div class="panel-header">
+                <span class="model-badge unreal">Unreal Engine (C++)</span>
+                <span class="sim-status running">Running (60 FPS)</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="canvas-unreal" width="300" height="240"></canvas>
+                <div class="canvas-overlay" id="overlay-unreal"></div>
+              </div>
+              <div class="simulation-logs">
+                <div class="logs-header">Runtime Diagnostics</div>
+                <div id="logs-unreal" class="logs-content">
+                  <span class="log-line info">[0.0s] Initializing Unreal C++ GameLoop (AActor)...</span>
+                  <span class="log-line success">[0.1s] Viewport attached to UCharacterMovementComponent</span>
+                </div>
+              </div>
+            </div>
+ 
+            <!-- Model 3: Unity -->
+            <div class="sim-panel card-unity">
+              <div class="panel-header">
+                <span class="model-badge unity">Unity (C#)</span>
+                <span id="status-unity" class="sim-status running">Running (60 FPS)</span>
+              </div>
+              <div class="canvas-container">
+                <canvas id="canvas-unity" width="300" height="240"></canvas>
+                <div class="canvas-overlay" id="overlay-unity"></div>
+              </div>
+              <div class="simulation-logs">
+                <div class="logs-header">Runtime Diagnostics</div>
+                <div id="logs-unity" class="logs-content">
+                  <span class="log-line info">[0.0s] Initializing Unity MonoBehaviour (Mono)...</span>
+                  <span class="log-line success">[0.1s] Awake() completed. Rigidbody physics attached.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Benchmark Stats Comparison -->
+          <div class="comparison-details-section">
+            <h3 class="section-title-accent">Logical Analysis & Code Metrics</h3>
+            <div class="comparison-table-wrapper">
+              <table id="metrics-table" class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Game Engine</th>
+                    <th>Iterations to Bug-Free Build</th>
+                    <th>Avg Script Length</th>
+                    <th>Execution Tick Latency</th>
+                    <th>Primary Logic Errors Identified</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Filled dynamically by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Specific Logic Error Cards -->
+            <div class="errors-breakdown-grid" id="errors-grid">
+              <!-- Rendered Dynamically -->
+            </div>
+          </div>
+
+          <!-- Final Code Quality & Code Viewer -->
+          <div class="code-viewer-section">
+            <div class="code-viewer-header">
+              <h3>Engine Script Implementation Comparison</h3>
+              <div class="code-tabs">
+                <button id="code-tab-blender" class="code-tab active" onclick="switchCodeTab('blender')">Blender 3D (Python)</button>
+                <button id="code-tab-unreal" class="code-tab" onclick="switchCodeTab('unreal')">Unreal Engine (C++)</button>
+                <button id="code-tab-unity" class="code-tab" onclick="switchCodeTab('unity')">Unity (C#)</button>
+              </div>
+              <button id="btn-copy-code" class="copy-btn" onclick="copyCurrentCode()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy Code
+              </button>
+            </div>
+            <div class="code-display">
+              <pre><code id="code-block" class="language-python"># Select a challenge and model tab to display Python source code</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DIRECTORY TAB -->
+    <section id="section-directory" class="dashboard-section">
+      <!-- Info banner -->
+      <div class="directory-hero">
+        <div class="hero-content">
+          <h2>Top Game Development AI Tools (2026 Directory)</h2>
+          <p>Find, compare, and sort the best AI-driven platforms for code synthesis, 2D/3D asset generation, and dynamic NPC design. Tailored for solo indie devs and AAA enterprise studios alike.</p>
+        </div>
+        <div class="directory-stats">
+          <div class="stat-pill">
+            <span class="pill-number" id="total-tools-count">11</span>
+            <span class="pill-label">Tools Listed</span>
+          </div>
+          <div class="stat-pill">
+            <span class="pill-number">4</span>
+            <span class="pill-label">Categories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Toolbar -->
+      <div class="filters-toolbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search by tool name or features..." oninput="applyFilters()">
+        </div>
+
+        <div class="filter-groups">
+          <div class="select-wrapper">
+            <label for="filter-stage">Stage:</label>
+            <select id="filter-stage" onchange="applyFilters()">
+              <option value="all">All Stages</option>
+              <option value="Coding (Logic)">Coding (Logic)</option>
+              <option value="Asset Generation (3D/2D)">Asset Generation (3D/2D)</option>
+              <option value="NPC Design">NPC Design</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <label for="filter-integration">Integration:</label>
+            <select id="filter-integration" onchange="applyFilters()">
+              <option value="all">Any Integration</option>
+              <option value="Unity">Unity</option>
+              <option value="Godot">Godot</option>
+              <option value="Pygame">Pygame</option>
+              <option value="Unreal">Unreal Engine</option>
+              <option value="Web/API">Web / API</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <label for="filter-audience">Developer Type:</label>
+            <select id="filter-audience" onchange="applyFilters()">
+              <option value="all">All Audiences</option>
+              <option value="Solo Indie">Solo Indie Developers</option>
+              <option value="Enterprise Studio">Enterprise Studios</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <label for="filter-price">Pricing:</label>
+            <select id="filter-price" onchange="applyFilters()">
+              <option value="all">All Tiers</option>
+              <option value="Free">Free / Open Source</option>
+              <option value="Freemium">Freemium</option>
+              <option value="Paid">Subscription / Paid</option>
+              <option value="Usage-based">Usage-based / API</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directory Table -->
+      <div class="directory-table-container">
+        <table class="directory-table" id="directory-table">
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortTable('name')">
+                Tool Name 
+                <span class="sort-icon" id="sort-icon-name">&#8597;</span>
+              </th>
+              <th>Development Stage</th>
+              <th class="sortable" onclick="sortTable('price')">
+                Pricing Tier
+                <span class="sort-icon" id="sort-icon-price">&#8597;</span>
+              </th>
+              <th>Engine Integrations</th>
+              <th>Recommended For</th>
+              <th class="sortable" onclick="sortTable('quality')">
+                Production Quality
+                <span class="sort-icon" id="sort-icon-quality">&#8597;</span>
+              </th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="directory-table-body">
+            <!-- Populated via JavaScript -->
+          </tbody>
+        </table>
+        
+        <div id="no-results-msg" class="no-results-msg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="48">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <p>No tools match the selected filters.</p>
+          <button class="control-btn" onclick="resetFilters()">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal for AI Directory -->
+  <div id="details-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title-area">
+          <div class="modal-tool-logo" id="modal-logo">R</div>
+          <div>
+            <h2 id="modal-tool-name">Rosebud AI</h2>
+            <span class="stage-badge" id="modal-tool-stage">Coding (Logic)</span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeModal(null)">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- Quick Specs -->
+          <div class="modal-specs">
+            <div class="spec-item">
+              <span class="spec-lbl">Pricing Structure</span>
+              <span class="spec-val highlight-teal" id="modal-tool-price">Freemium</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Integration Level</span>
+              <span class="spec-val" id="modal-tool-integration">Web, Unity export</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Implementation Curve</span>
+              <span class="spec-val" id="modal-tool-implementation">Very Easy (Zero Setup)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-lbl">Target Audience</span>
+              <span class="spec-val badge-audience" id="modal-tool-audience">Solo Indie</span>
+            </div>
+          </div>
+
+          <!-- Feature Description -->
+          <div class="modal-features">
+            <h3>Unique Feature Set</h3>
+            <p id="modal-tool-desc">Describe the features of the tool...</p>
+            
+            <h3 class="margin-top-md">Target Audience Analysis</h3>
+            <p id="modal-tool-audience-analysis">Why it fits solo developers or enterprise environments...</p>
+          </div>
+        </div>
+
+        <!-- Practical Integration Code/Tip -->
+        <div class="modal-integration-box">
+          <h3 class="box-title">Integration Workflow Code / Quickstart</h3>
+          <pre><code class="language-javascript" id="modal-code-snippet">// API/Integration details here</code></pre>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="control-btn border" onclick="closeModal(null)">Close Details</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Lumina AI. All scripting metrics are benchmarked using Blender 4.2+, Unreal Engine 5.4+, and Unity 2023.2+ running on standardized developer setups.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
